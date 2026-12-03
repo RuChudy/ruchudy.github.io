@@ -11,7 +11,6 @@
 body,h1,h2,h3,h4,h5,h6{font-family:"Montserrat",sans-serif;}
 h2{margin-bottom:0;}
 ul.nb li{border-bottom:none;margin:0 8px;}
-span.reverse{unicode-bidi:bidi-override;direction:rtl;}
 .w3-row-padding img{margin-bottom:12px;}
 .w3-sidebar{width:120px;background:#222;}
 #main{margin-left:120px;}
@@ -195,10 +194,10 @@ body:not(.lang-en-active) .lang-en { display: none !important; }
       <h2 class="w3-text-light-grey"><span class="lang-cs">Reference</span><span class="lang-en">References</span></h2>
       <hr style="width:200px" class="w3-opacity" />
       <div class="w3-row-padding w3-margin-top">
-        <div class="w3-quarter"><div class="w3-card-4 w3-center"><img src="images/hronovsky.png" style="width:100%;max-width:170px;" class="w3-image"></img></div></div>
-        <div class="w3-quarter"><div class="w3-card-4 w3-center"><img src="images/kba.png" style="width:100%;max-width:170px;" class="w3-image"></img></div></div>
-        <div class="w3-quarter"><div class="w3-card-4 w3-center"><img src="images/metrostav.png" style="width:100%;max-width:170px;" class="w3-image"></img></div></div>
-        <div class="w3-quarter"><div class="w3-card-4 w3-center"><img src="images/ila.png" style="width:100%;max-width:170px;" class="w3-image"></img></div></div>
+        <div class="w3-quarter"><div class="w3-card-4 w3-center"><img src="images/hronovsky.png" alt="Hronovský" style="width:100%;max-width:170px;" class="w3-image"></img></div></div>
+        <div class="w3-quarter"><div class="w3-card-4 w3-center"><img src="images/kba.png" alt="KBA Koenig &amp; Bauer AG" style="width:100%;max-width:170px;" class="w3-image"></img></div></div>
+        <div class="w3-quarter"><div class="w3-card-4 w3-center"><img src="images/metrostav.png" alt="Metrostav" style="width:100%;max-width:170px;" class="w3-image"></img></div></div>
+        <div class="w3-quarter"><div class="w3-card-4 w3-center"><img src="images/ila.png" alt="Impuls-Leasing Austria" style="width:100%;max-width:170px;" class="w3-image"></img></div></div>
       </div>
       <div class="w3-section">
         <ul class="w3-ul nb">
@@ -234,8 +233,9 @@ body:not(.lang-en-active) .lang-en { display: none !important; }
       <hr style="width:200px" class="w3-opacity" />
       <div class="w3-section">
         <p><i class="fa fa-map-marker fa-fw w3-text-white w3-xxlarge w3-margin-right"></i> Orlická 976,<span class="w3-hide-small"> 518 01</span> Dobruška<span class="w3-hide-small">, Czech Republic</span></p>
-        <p><i class="fa fa-phone fa-fw w3-text-white w3-xxlarge w3-margin-right"></i> <span class="lang-cs">Telefon: </span><span class="lang-en">Phone: </span><span class="reverse">309 195 777 024+</span></p>
-        <p><i class="fa fa-envelope fa-fw w3-text-white w3-xxlarge w3-margin-right"> </i> Email: <span class="reverse">zc.tseda@yduhc.flodur</span></p>
+        <p><i class="fa fa-phone fa-fw w3-text-white w3-xxlarge w3-margin-right"></i> <button type="button" class="w3-button w3-dark-grey w3-round" data-contact="854 640 222 579+" onclick="revealContact(this)"><span class="lang-cs">Zobrazit telefon</span><span class="lang-en">Show phone</span></button></p>
+        <p><i class="fa fa-envelope fa-fw w3-text-white w3-xxlarge w3-margin-right"> </i> <button type="button" class="w3-button w3-dark-grey w3-round" data-contact="mp.gfrqn@lqhup.sybqhe" onclick="revealContact(this)"><span class="lang-cs">Zobrazit e-mail</span><span class="lang-en">Show email</span></button></p>
+        <noscript><p><span class="lang-cs">Pro zobrazení kontaktů povolte JavaScript.</span><span class="lang-en">Enable JavaScript to view contact details.</span></p></noscript>
       </div>
       <br class="w3-hide-small" />
     </div>
@@ -245,8 +245,21 @@ body:not(.lang-en-active) .lang-en { display: none !important; }
   </div>
 
   <script>
-    function setLang(lang) {
-      if (lang === 'en') {
+    function revealContact(b) {
+      var c = b.dataset.contact.replace(/[a-z0-9]/g, function (x) {
+        var n = x.charCodeAt(0);
+        return n <= 57 ? String.fromCharCode(48 + (n - 48 + 5) % 10)
+                       : String.fromCharCode(97 + (n - 97 + 13) % 26);
+      }).split('').reverse().join('');
+      var t = document.createElement('span');
+      t.tabIndex = -1;
+      t.textContent = c;
+      b.replaceWith(t);
+      t.focus();
+    }
+
+    function setLang(l) {
+      if (l === 'en') {
         document.body.classList.add('lang-en-active');
         document.getElementById('btn-en').classList.add('w3-grey');
         document.getElementById('btn-cs').classList.remove('w3-grey');
@@ -257,12 +270,12 @@ body:not(.lang-en-active) .lang-en { display: none !important; }
         document.getElementById('btn-en').classList.remove('w3-grey');
         document.documentElement.lang = 'cs';
       }
-      try { localStorage.setItem('site_lang', lang); } catch (e) {}
+      try { localStorage.setItem('site_lang', l); } catch (e) {}
     }
     (function() {
-      var saved = 'cs';
-      try { saved = localStorage.getItem('site_lang') || 'cs'; } catch (e) {}
-      setLang(saved);
+      var s = 'cs';
+      try { s = localStorage.getItem('site_lang') || 'cs'; } catch (e) {}
+      setLang(s);
     })();
   </script>
 </body>
